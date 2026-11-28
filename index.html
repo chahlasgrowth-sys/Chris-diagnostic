@@ -1,0 +1,927 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0F172A">
+<title>Chris Hutto | Home Valuation Conversion Diagnostic</title>
+
+<style>
+:root {
+  --navy: #0F172A;
+  --gold: #B79A63;
+  --cream: #F7F5F0;
+  --white: #FFFFFF;
+  --ink: #252A33;
+  --muted: #737985;
+  --line: #E8E4DB;
+  --soft: #F0EDE6;
+  --danger: #A34F45;
+  --success: #526B5B;
+}
+
+* { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: Georgia, "Times New Roman", serif;
+  line-height: 1.55;
+}
+
+.page {
+  width: min(100% - 32px, 760px);
+  margin: 0 auto;
+  padding: 34px 0 60px;
+}
+
+.topline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font-family: Arial, sans-serif;
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.brand {
+  color: var(--navy);
+  font-weight: 700;
+  letter-spacing: 2.5px;
+}
+
+.hero {
+  padding: 48px 0 30px;
+}
+
+.eyebrow {
+  color: var(--gold);
+  font-family: Arial, sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2.2px;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+h1 {
+  color: var(--navy);
+  font-size: clamp(32px, 7vw, 49px);
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: -1.1px;
+  margin: 0 0 17px;
+}
+
+.hero p {
+  max-width: 620px;
+  color: #626873;
+  font-size: 16px;
+  margin: 0;
+}
+
+.profile-line {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 22px;
+  color: var(--navy);
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  letter-spacing: .3px;
+}
+
+.profile-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--gold);
+}
+
+.section-heading {
+  color: var(--navy);
+  font-size: 22px;
+  font-weight: 400;
+  margin: 0 0 8px;
+}
+
+.section-copy {
+  color: var(--muted);
+  font-family: Arial, sans-serif;
+  font-size: 13px;
+  margin: 0 0 22px;
+}
+
+.panel {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  padding: 25px;
+  box-shadow: 0 8px 28px rgba(15,23,42,.035);
+}
+
+.stage-list {
+  display: grid;
+  gap: 0;
+}
+
+.stage {
+  display: grid;
+  grid-template-columns: 42px 1fr;
+  gap: 14px;
+  align-items: center;
+  padding: 17px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.stage:last-child {
+  border-bottom: 0;
+}
+
+.stage-number {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #D8C9A9;
+  border-radius: 50%;
+  color: var(--gold);
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+}
+
+.stage-label {
+  display: block;
+  color: var(--navy);
+  font-size: 16px;
+  margin-bottom: 3px;
+}
+
+.stage-hint {
+  display: block;
+  color: var(--muted);
+  font-family: Arial, sans-serif;
+  font-size: 11px;
+}
+
+.stage input {
+  width: 100%;
+  max-width: 150px;
+  margin-top: 9px;
+  padding: 11px 12px;
+  border: 1px solid #DCD8D0;
+  border-radius: 3px;
+  outline: none;
+  color: var(--navy);
+  background: #FCFBF9;
+  font-family: Arial, sans-serif;
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+}
+
+.stage input:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 2px rgba(183,154,99,.12);
+}
+
+.helper {
+  margin-top: 17px;
+  padding: 13px 15px;
+  background: var(--soft);
+  border-left: 2px solid var(--gold);
+  color: #656A73;
+  font-family: Arial, sans-serif;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.error {
+  display: none;
+  margin-top: 16px;
+  padding: 12px 14px;
+  border: 1px solid #E8C9C4;
+  border-radius: 3px;
+  background: #FBF3F1;
+  color: var(--danger);
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+}
+
+.primary-button,
+.secondary-button {
+  width: 100%;
+  min-height: 51px;
+  border-radius: 3px;
+  cursor: pointer;
+  font-family: Arial, sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  transition: .2s ease;
+}
+
+.primary-button {
+  margin-top: 22px;
+  border: 1px solid var(--navy);
+  background: var(--navy);
+  color: white;
+}
+
+.primary-button:hover {
+  background: #1C2A43;
+}
+
+.secondary-button {
+  border: 1px solid var(--line);
+  background: white;
+  color: var(--navy);
+}
+
+.secondary-button:hover {
+  border-color: var(--gold);
+}
+
+.result-card {
+  display: none;
+  margin-top: 22px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--gold);
+  border-radius: 5px;
+  padding: 25px;
+  box-shadow: 0 12px 34px rgba(15,23,42,.06);
+  scroll-margin-top: 20px;
+}
+
+.result-kicker {
+  color: var(--gold);
+  font-family: Arial, sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.result-title {
+  color: var(--navy);
+  font-size: 25px;
+  font-weight: 400;
+  line-height: 1.2;
+  margin: 0 0 18px;
+}
+
+.weakest-box {
+  padding: 19px;
+  background: var(--navy);
+  color: white;
+  border-radius: 3px;
+}
+
+.weakest-label {
+  color: #D4C29C;
+  font-family: Arial, sans-serif;
+  font-size: 10px;
+  letter-spacing: 1.7px;
+  text-transform: uppercase;
+}
+
+.weakest-name {
+  font-size: 21px;
+  margin: 8px 0 15px;
+}
+
+.metric-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.metric {
+  padding-top: 12px;
+  border-top: 1px solid rgba(255,255,255,.2);
+}
+
+.metric strong {
+  display: block;
+  font-family: Arial, sans-serif;
+  font-size: 26px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.metric span {
+  display: block;
+  color: #C5C9D1;
+  font-family: Arial, sans-serif;
+  font-size: 10px;
+  letter-spacing: .8px;
+  text-transform: uppercase;
+  margin-top: 3px;
+}
+
+.result-section {
+  margin-top: 25px;
+}
+
+.result-section h3 {
+  color: var(--navy);
+  font-size: 17px;
+  font-weight: 400;
+  margin: 0 0 8px;
+}
+
+.result-section p {
+  color: #626873;
+  font-family: Arial, sans-serif;
+  font-size: 13px;
+  line-height: 1.7;
+  margin: 0;
+}
+
+.breakdown {
+  margin-top: 13px;
+  border-top: 1px solid var(--line);
+}
+
+.breakdown-row {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 10px;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+  font-family: Arial, sans-serif;
+  font-size: 11px;
+}
+
+.breakdown-name {
+  color: #4F5662;
+}
+
+.breakdown-rate {
+  color: var(--navy);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.breakdown-drop {
+  color: var(--muted);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.note {
+  margin-top: 18px;
+  padding: 13px 14px;
+  background: #F8F6F1;
+  color: #77736B;
+  font-family: Arial, sans-serif;
+  font-size: 11px;
+  line-height: 1.65;
+}
+
+.next-step {
+  margin-top: 22px;
+  padding-top: 19px;
+  border-top: 1px solid var(--line);
+}
+
+.next-step p {
+  color: var(--navy);
+  font-family: Georgia, serif;
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.action-buttons {
+  display: grid;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.footer {
+  padding-top: 28px;
+  margin-top: 35px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-family: Arial, sans-serif;
+  font-size: 10px;
+  line-height: 1.7;
+  text-align: center;
+}
+
+.footer strong {
+  color: var(--navy);
+  letter-spacing: 1.5px;
+}
+
+@media (max-width: 520px) {
+  .page {
+    width: min(100% - 24px, 760px);
+    padding-top: 22px;
+  }
+
+  .hero {
+    padding-top: 37px;
+  }
+
+  .panel,
+  .result-card {
+    padding: 19px;
+  }
+
+  .stage {
+    grid-template-columns: 34px 1fr;
+    gap: 10px;
+  }
+
+  .stage input {
+    max-width: 100%;
+  }
+
+  .breakdown-row {
+    grid-template-columns: 1fr auto;
+  }
+
+  .breakdown-drop {
+    grid-column: 1 / -1;
+    text-align: left;
+  }
+}
+</style>
+</head>
+
+<body>
+<main class="page">
+
+  <div class="topline">
+    <span class="brand">SHARD MEDIA</span>
+    <span>Seller Conversion Review</span>
+  </div>
+
+  <header class="hero">
+    <div class="eyebrow">A focused business diagnostic</div>
+
+    <h1>Where Do Home Valuation Requests Stop?</h1>
+
+    <p>
+      A short review of the path from an initial home valuation request
+      to a signed listing agreement. Enter aggregate counts from one
+      consistent period to identify the transition that deserves a closer look.
+    </p>
+
+    <div class="profile-line">
+      <span class="profile-dot"></span>
+      Prepared for Chris Hutto
+    </div>
+  </header>
+
+  <section>
+    <h2 class="section-heading">Your seller conversion path</h2>
+    <p class="section-copy">
+      Use the same time period and the same group of valuation inquiries
+      for all five stages.
+    </p>
+
+    <div class="panel">
+      <div class="stage-list">
+
+        <div class="stage">
+          <div class="stage-number">01</div>
+          <div>
+            <label class="stage-label" for="requests">
+              Valuation Requests
+            </label>
+            <span class="stage-hint">
+              Total seller valuation inquiries received
+            </span>
+            <input id="requests" type="number" min="0" step="1"
+              inputmode="numeric" placeholder="e.g. 40">
+          </div>
+        </div>
+
+        <div class="stage">
+          <div class="stage-number">02</div>
+          <div>
+            <label class="stage-label" for="contacted">
+              Initial Contact Made
+            </label>
+            <span class="stage-hint">
+              Inquiries successfully reached by phone, text or email
+            </span>
+            <input id="contacted" type="number" min="0" step="1"
+              inputmode="numeric" placeholder="e.g. 34">
+          </div>
+        </div>
+
+        <div class="stage">
+          <div class="stage-number">03</div>
+          <div>
+            <label class="stage-label" for="conversations">
+              Two-Way Seller Conversations
+            </label>
+            <span class="stage-hint">
+              Actual conversations about selling plans and timing
+            </span>
+            <input id="conversations" type="number" min="0" step="1"
+              inputmode="numeric" placeholder="e.g. 25">
+          </div>
+        </div>
+
+        <div class="stage">
+          <div class="stage-number">04</div>
+          <div>
+            <label class="stage-label" for="appointments">
+              Listing Appointments Held
+            </label>
+            <span class="stage-hint">
+              Property visits or listing consultations completed
+            </span>
+            <input id="appointments" type="number" min="0" step="1"
+              inputmode="numeric" placeholder="e.g. 15">
+          </div>
+        </div>
+
+        <div class="stage">
+          <div class="stage-number">05</div>
+          <div>
+            <label class="stage-label" for="signed">
+              Signed Listing Agreements
+            </label>
+            <span class="stage-hint">
+              Listing agreements signed from this same inquiry group
+            </span>
+            <input id="signed" type="number" min="0" step="1"
+              inputmode="numeric" placeholder="e.g. 9">
+          </div>
+        </div>
+
+      </div>
+
+      <div class="helper">
+        Use counts, not percentages. Do not mix different time periods
+        or unrelated lead sources. Count each inquiry once at each stage.
+      </div>
+
+      <div class="error" id="errorBox" role="alert"></div>
+
+      <button class="primary-button" id="revealButton" type="button">
+        Reveal My Conversion Gap
+      </button>
+    </div>
+
+    <!-- Result appears immediately below the diagnostic button -->
+    <section class="result-card" id="resultCard" aria-live="polite">
+
+      <div class="result-kicker">Your diagnostic result</div>
+      <h2 class="result-title">The transition to examine first</h2>
+
+      <div class="weakest-box">
+        <div class="weakest-label">Weakest transition</div>
+        <div class="weakest-name" id="weakestName">—</div>
+
+        <div class="metric-row">
+          <div class="metric">
+            <strong id="weakestRate">—</strong>
+            <span>Conversion rate</span>
+          </div>
+          <div class="metric">
+            <strong id="weakestDrop">—</strong>
+            <span>Did not advance</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="result-section">
+        <h3>What This Means in Practice</h3>
+        <p id="meaningText"></p>
+      </div>
+
+      <div class="result-section">
+        <h3>Other Stage Results</h3>
+        <div class="breakdown" id="breakdown"></div>
+      </div>
+
+      <div class="note">
+        The lowest conversion rate and largest drop-off are initial
+        screening indicators, not a final diagnosis. Lead source,
+        seller readiness, timing, sample size and stage definitions
+        can change the interpretation.
+      </div>
+
+      <div class="next-step">
+        <h3>Calm Next Step</h3>
+        <p>
+          If you'd like a second set of eyes on how this stage operates
+          in your workflow, reply to my email with your cohort numbers
+          or a quick note — no obligation.
+        </p>
+      </div>
+
+      <div class="action-buttons">
+        <button class="primary-button" id="emailButton" type="button">
+          Email My Results to Shard Media
+        </button>
+
+        <button class="secondary-button" id="copyButton" type="button">
+          Copy Result Summary
+        </button>
+      </div>
+
+    </section>
+  </section>
+
+  <footer class="footer">
+    <strong>SHARD MEDIA</strong><br>
+    Realtor Revenue & Conversion Analysis<br><br>
+    This diagnostic runs locally in your browser.
+    No personal information is requested, stored or uploaded.
+    The figures are used only to calculate the results shown on this page.
+  </footer>
+
+</main>
+
+<script>
+(function () {
+  const stages = [
+    { id: "requests", label: "Valuation Requests" },
+    { id: "contacted", label: "Initial Contact Made" },
+    { id: "conversations", label: "Two-Way Seller Conversations" },
+    { id: "appointments", label: "Listing Appointments Held" },
+    { id: "signed", label: "Signed Listing Agreements" }
+  ];
+
+  const transitions = [
+    {
+      name: "Request → Contact",
+      from: 0,
+      to: 1,
+      explanation:
+        "Some valuation requests may not be reaching an initial conversation. Review response time, successful contact rate and the number of initial contact attempts before drawing a conclusion."
+    },
+    {
+      name: "Contact → Conversation",
+      from: 1,
+      to: 2,
+      explanation:
+        "Initial contact may be happening without developing into a two-way discussion. Review whether the exchange moves beyond sending an estimate or one message into a conversation about the homeowner's selling plan and timing."
+    },
+    {
+      name: "Conversation → Appointment",
+      from: 2,
+      to: 3,
+      explanation:
+        "Seller conversations may be taking place without a clearly agreed next step. Review how the discussion moves toward scheduling and confirming a property visit or listing consultation."
+    },
+    {
+      name: "Appointment → Signed",
+      from: 3,
+      to: 4,
+      explanation:
+        "Appointments are happening, but fewer are becoming signed listing agreements. Review how the listing value, pricing approach and marketing plan are presented, along with the follow-up between the appointment and the signing decision."
+    }
+  ];
+
+  const resultCard = document.getElementById("resultCard");
+  const errorBox = document.getElementById("errorBox");
+
+  let latestSummary = "";
+
+  function showError(message) {
+    errorBox.textContent = message;
+    errorBox.style.display = "block";
+    resultCard.style.display = "none";
+  }
+
+  function clearError() {
+    errorBox.textContent = "";
+    errorBox.style.display = "none";
+  }
+
+  function readValues() {
+    const values = [];
+
+    for (const stage of stages) {
+      const input = document.getElementById(stage.id);
+      const raw = input.value.trim();
+
+      if (raw === "") {
+        throw new Error("Please enter a count for every stage before revealing the result.");
+      }
+
+      const value = Number(raw);
+
+      if (!Number.isFinite(value) || !Number.isInteger(value) || value < 0) {
+        throw new Error("Please use whole numbers of zero or more for every stage.");
+      }
+
+      values.push(value);
+    }
+
+    if (values[0] === 0) {
+      throw new Error("The starting number of valuation requests is zero. A conversion rate cannot be calculated without a starting group.");
+    }
+
+    for (let i = 1; i < values.length; i++) {
+      if (values[i] > values[i - 1]) {
+        throw new Error(
+          "The number at “" + stages[i].label +
+          "” cannot be greater than the previous stage. Please check that all counts refer to the same inquiry group and time period."
+        );
+      }
+    }
+
+    return values;
+  }
+
+  function formatRate(rate) {
+    return rate === null ? "N/A" : rate.toFixed(1) + "%";
+  }
+
+  function calculate(values) {
+    return transitions.map(function (transition) {
+      const previous = values[transition.from];
+      const next = values[transition.to];
+
+      const rate = previous === 0
+        ? null
+        : (next / previous) * 100;
+
+      return {
+        name: transition.name,
+        rate: rate,
+        drop: previous - next,
+        explanation: transition.explanation
+      };
+    });
+  }
+
+  function makeSummary(values, results, weakest) {
+    let text = "SHARD MEDIA — HOME VALUATION CONVERSION DIAGNOSTIC\n";
+    text += "Prepared for: Chris Hutto\n\n";
+
+    text += "INPUT COUNTS\n";
+    stages.forEach(function (stage, index) {
+      text += stage.label + ": " + values[index] + "\n";
+    });
+
+    text += "\nTRANSITION RESULTS\n";
+    results.forEach(function (item) {
+      text += item.name + ": " + formatRate(item.rate) +
+        " conversion | " + item.drop + " did not advance\n";
+    });
+
+    if (weakest) {
+      text += "\nWEAKEST TRANSITION\n";
+      text += weakest.name + "\n";
+      text += "Conversion: " + formatRate(weakest.rate) + "\n";
+      text += "Did not advance: " + weakest.drop + "\n";
+      text += "Interpretation: " + weakest.explanation + "\n";
+    } else {
+      text += "\nNo transition could be calculated from the supplied counts.\n";
+    }
+
+    text += "\nNote: This is an initial screening indicator, not a final diagnosis.\n";
+    text += "Figures are aggregate counts entered by the user.\n";
+
+    return text;
+  }
+
+  function renderResults(values) {
+    const results = calculate(values);
+
+    const measurable = results.filter(function (item) {
+      return item.rate !== null;
+    });
+
+    let weakest = null;
+
+    measurable.forEach(function (item) {
+      if (weakest === null || item.rate < weakest.rate) {
+        weakest = item;
+      }
+    });
+
+    if (!weakest) {
+      showError("There is not enough information to calculate a transition. Please check the counts.");
+      return;
+    }
+
+    document.getElementById("weakestName").textContent = weakest.name;
+    document.getElementById("weakestRate").textContent = formatRate(weakest.rate);
+    document.getElementById("weakestDrop").textContent =
+      weakest.drop.toLocaleString("en-US");
+
+    document.getElementById("meaningText").textContent =
+      weakest.explanation;
+
+    const breakdown = document.getElementById("breakdown");
+    breakdown.innerHTML = "";
+
+    results.forEach(function (item) {
+      const row = document.createElement("div");
+      row.className = "breakdown-row";
+
+      const name = document.createElement("span");
+      name.className = "breakdown-name";
+      name.textContent = item.name;
+
+      const rate = document.createElement("span");
+      rate.className = "breakdown-rate";
+      rate.textContent = formatRate(item.rate);
+
+      const drop = document.createElement("span");
+      drop.className = "breakdown-drop";
+      drop.textContent = item.drop + " did not advance";
+
+      row.appendChild(name);
+      row.appendChild(rate);
+      row.appendChild(drop);
+      breakdown.appendChild(row);
+    });
+
+    latestSummary = makeSummary(values, results, weakest);
+
+    resultCard.style.display = "block";
+
+    // Wait for the card to render, then move it into view on mobile and desktop.
+    requestAnimationFrame(function () {
+      resultCard.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+      });
+    });
+  }
+
+  document.getElementById("revealButton").addEventListener("click", function () {
+    clearError();
+
+    try {
+      const values = readValues();
+      renderResults(values);
+    } catch (error) {
+      showError(error.message);
+    }
+  });
+
+  document.getElementById("emailButton").addEventListener("click", function () {
+    if (!latestSummary) return;
+
+    const recipient = "shahla@shardmediaagency.com";
+    const subject = "Chris Hutto — Home Valuation Conversion Diagnostic Results";
+    const body =
+      "Hi Shahla,\n\n" +
+      "Here are my aggregate results from the Home Valuation Conversion Diagnostic:\n\n" +
+      latestSummary +
+      "\nRegards,\nChris";
+
+    const mailto = "mailto:" + recipient +
+      "?subject=" + encodeURIComponent(subject) +
+      "&body=" + encodeURIComponent(body);
+
+    window.location.href = mailto;
+  });
+
+  document.getElementById("copyButton").addEventListener("click", async function () {
+    if (!latestSummary) return;
+
+    const button = this;
+
+    try {
+      await navigator.clipboard.writeText(latestSummary);
+      button.textContent = "Copied";
+      setTimeout(function () {
+        button.textContent = "Copy Result Summary";
+      }, 1800);
+    } catch (error) {
+      const textArea = document.createElement("textarea");
+      textArea.value = latestSummary;
+      document.body.appendChild(textArea);
+      textArea.select();
+      document.execCommand("copy");
+      textArea.remove();
+
+      button.textContent = "Copied";
+      setTimeout(function () {
+        button.textContent = "Copy Result Summary";
+      }, 1800);
+    }
+  });
+
+})();
+</script>
+</body>
+</html>
